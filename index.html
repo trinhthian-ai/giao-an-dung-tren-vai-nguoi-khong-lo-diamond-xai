@@ -4715,7 +4715,7 @@ ZALO_OA_TOKEN=</code></pre>
         const utter = new SpeechSynthesisUtterance(text);
         const viVoice = pickVietnameseVoice();
         if (viVoice) {
-          utter.voice = viVoice;
+          try { utter.voice = viVoice; } catch (e) {}
         }
         // Always enforce vi-VN even when voice is null (crucial for Android Chrome!)
         utter.lang = 'vi-VN';
